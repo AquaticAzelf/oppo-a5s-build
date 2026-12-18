@@ -9,7 +9,7 @@ on:
         description: 'Device tree repo (owner/repo or GitHub URL)'
         required: true
         type: string
-        default: 'leonardrua/android_device_oppo_CPH1909'
+        default: 'AquaticAzelf/android_device_oppo_CPH1909'
       device_branch:
         description: 'Device tree branch'
         required: true
@@ -25,6 +25,11 @@ on:
         required: true
         type: string
         default: 'main'
+      kernel_repo:
+        description: 'Kernel repo (owner/repo or GitHub URL)'
+        required: true
+        type: string
+        default: 'AquaticAzelf/A5S-8.1-kernel-source'
       device_name:
         description: 'Device codename'
         required: true
@@ -115,7 +120,7 @@ jobs:
       # Fixed sources.
       LINEAGE_MANIFEST_URL: https://github.com/LineageOS/android.git
       LINEAGE_BRANCH: lineage-17.1
-      KERNEL_REPO: leonardrua/A5S-8.1-kernel-source
+      KERNEL_REPO: ${{ inputs.kernel_repo }}
       KERNEL_BRANCH: lineageos-no-bakasu-susfs
       TOOLCHAIN_URL: https://github.com/Nickdv9/gcc-linaro-6.3.1-2017.05-x86_64_aarch64-linux-gnu.git
       TOOLCHAIN_BRANCH: Linaro_6.3.1
